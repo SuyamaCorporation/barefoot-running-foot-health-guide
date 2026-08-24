@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ベアフットランニング 足健康ガイド</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap');
+  body { font-family: 'Noto Sans JP', sans-serif; }
+  .tab-active { border-bottom: 3px solid #10b981; color: #10b981; font-weight: 700; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .check-item input:checked + label { text-decoration: line-through; color: #6b7280; }
+  .week-bar { transition: width 0.5s ease; }
+</style>
+</head>
+<body class="bg-green-50 min-h-screen">
+<header class="bg-green-700 text-white py-5 px-4 shadow-lg">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-2xl font-bold">🦶 ベアフットランニング 足健康ガイド</h1>
+    <p class="text-green-200 text-sm mt-1">自然な走り方への移行・エクササイズ・フォームチェック</p>
+  </div>
+</header>
+
+<nav class="bg-white shadow sticky top-0 z-10">
+  <div class="max-w-3xl mx-auto flex overflow-x-auto">
+    <button onclick="showSection('transition')" class="tab-btn tab-active px-4 py-3 text-sm whitespace-nowrap border-b-3" aria-selected="true">移行フェーズ</button>
+    <button onclick="showSection('exercise')" class="tab-btn px-4 py-3 text-sm whitespace-nowrap text-gray-600 border-b-3 border-transparent" aria-selected="false">足エクササイズ</button>
+    <button onclick="showSection('form')" class="tab-btn px-4 py-3 text-sm whitespace-nowrap text-gray-600 border-b-3 border-transparent" aria-selected="false">着地フォーム</button>
+    <button onclick="showSection('shoes')" class="tab-btn px-4 py-3 text-sm whitespace-nowrap text-gray-600 border-b-3 border-transparent" aria-selected="false">シューズ比較</button>
+  </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-4 py-6">
+
+<!-- 1. 移行フェーズ -->
+<section id="transition" class="section active">
+  <h2 class="text-xl font-bold text-green-800 mb-4">📅 移行フェーズ（12週間プログラム）</h2>
+  <p class="text-gray-600 mb-5 text-sm">段階的に移行することで怪我を防ぎます。各週の目標距離は目安です。体の反応を見ながら調整してください。</p>
+
+  <div class="space-y-3" id="weeks-container"></div>
+
+  <div class="mt-6 bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+    <h3 class="font-bold text-yellow-800 mb-2">⚠️ 注意事項</h3>
+    <ul class="text-sm text-yellow-700 space-y-1">
+      <li>• 痛みを感じたらすぐに中止し、1週間休息する</li>
+      <li>• アスファルトより芝生・土の上で練習する</li>
+      <li>• 移行期間は最低3ヶ月以上かけること</li>
+      <li>• 既存の怪我がある場合は医師に相談する</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2. 足エクササイズ -->
+<section id="exercise" class="section">
+  <h2 class="text-xl font-bold text-green-800 mb-4">💪 デイリー足エクササイズ</h2>
+  <p class="text-gray-600 mb-5 text-sm">毎日10〜15分。裸足または薄底の状態で行うと効果的です。</p>
+
+  <div class="grid gap-4" id="exercises-container"></div>
+</section>
+
+<!-- 3. 着地フォームチェック -->
+<section id="form" class="section">
+  <h2 class="text-xl font-bold text-green-800 mb-4">✅ 着地フォームチェックリスト</h2>
+  <p class="text-gray-600 mb-5 text-sm">走る前後にチェックしましょう。すべての項目を意識することが大切です。</p>
+
+  <div class="space-y-3" id="checklist-container"></div>
+
+  <button onclick="resetChecklist()" class="mt-5 bg-gray-200 text-gray-700 px-4 py-2 rounded-lg text-sm hover:bg-gray-300 transition">リセット</button>
+
+  <div class="mt-5 bg-green-50 border border-green-200 rounded-xl p-4">
+    <h3 class="font-bold text-green-800 mb-2">🎯 理想の着地とは</h3>
+    <p class="text-sm text-green-700">ミッドフット（足の中央部）または前足部で着地し、足首・膝・股関節の三関節でショックを吸収します。重心の真下またはわずか前方に着地するのが理想です。</p>
+  </div>
+</section>
+
+<!-- 4. シューズ比較 -->
+<section id="shoes" class="section">
+  <h2 class="text-xl font-bold text-green-800 mb-4">👟 シューズ比較表</h2>
+  <p class="text-gray-600 mb-5 text-sm">3タイプのシューズの特徴を比較します。</p>
+
+  <div class="overflow-x-auto rounded-xl shadow">
+    <table class="w-full text-sm bg-white">
+      <thead class="bg-green-700 text-white">
+        <tr>
+          <th class="px-4 py-3 text-left">項目</th>
+          <th class="px-4 py-3 text-center">従来型<br><span class="text-green-200 text-xs">クッション多め</span></th>
+          <th class="px-4 py-3 text-center">ゼロドロップ<br><span class="text-green-200 text-xs">高低差ゼロ</span></th>
+          <th class="px-4 py-3 text-center">ベアフット<br><span class="text-green-200 text-xs">裸足感覚</span></th>
+        </tr>
+      </thead>
+      <tbody id="shoes-table-body"></tbody>
+    </table>
+  </div>
+
+  <div class="mt-5 bg-blue-50 border border-blue-200 rounded-xl p-4">
+    <h3 class="font-bold text-blue-800 mb-2">💡 選び方のヒント</h3>
+    <p class="text-sm text-blue-700">初めてベアフットに移行する場合は「ゼロドロップシューズ」からスタートするのがおすすめ。足と脚の筋肉を徐々に鍛えてからベアフットシューズへ移行しましょう。</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+const weeks = [
+  { week: 1, target: '5分間', desc: '裸足でゆっくりウォーキング。芝生や砂浜で行う', intensity: 10 },
+  { week: 2, target: '10分間', desc: '裸足ウォーキング継続。足の感覚に慣れる', intensity: 15 },
+  { week: 3, target: '500m走', desc: '最初の1分間だけジョギング。残りはウォーク', intensity: 25 },
+  { week: 4, target: '1km走', desc: '2〜3分走・1分歩きを繰り返す（インターバル）', intensity: 35 },
+  { week: 5, target: '1.5km走', desc: 'ジョギング区間を5分に延長。フォームを意識', intensity: 42 },
+  { week: 6, target: '2km走', desc: '連続して走れる時間を少しずつ増やす', intensity: 50 },
+  { week: 7, target: '2.5km走', desc: '週2〜3回のペースで継続。休息日を大切に', intensity: 58 },
+  { week: 8, target: '3km走', desc: 'ゆっくりペースを維持しながら距離を伸ばす', intensity: 65 },
+  { week: 9, target: '4km走', desc: 'ミッドフット着地が自然にできるようになる時期', intensity: 72 },
+  { week: 10, target: '5km走', desc: 'ペースより距離に慣れることを優先', intensity: 80 },
+  { week: 11, target: '6km走', desc: '足底・ふくらはぎの疲労をチェックしながら進む', intensity: 88 },
+  { week: 12, target: '8km走', desc: '移行完了。この段階でベアフットランの基礎が完成', intensity: 100 },
+];
+
+const exercises = [
+  {
+    name: 'トースプレッド（足指開き）',
+    emoji: '🦶',
+    sets: '3セット × 10回',
+    duration: '30秒キープ',
+    how: '床に座り、足指を最大限広げる。各指の間に隙間を作るイメージで。最初はうまくできなくても毎日続けると改善する。',
+    benefit: '足のアーチを支える内在筋を強化。外反母趾予防にも効果的。',
+    color: 'green',
+  },
+  {
+    name: 'アーチリフト（アーチ持ち上げ）',
+    emoji: '⬆️',
+    sets: '3セット × 15回',
+    duration: '1秒キープ',
+    how: '立った状態で足指を地面につけたまま、土踏まずだけを持ち上げる。踵と足指は地面から離さない。',
+    benefit: '縦アーチを強化し、扁平足の改善・予防。ランニング効率が向上。',
+    color: 'blue',
+  },
+  {
+    name: 'カーフレイズ（つま先立ち）',
+    emoji: '⬆️',
+    sets: '3セット × 20回',
+    duration: 'ゆっくり3秒で上げ下げ',
+    how: '両足で立ち、かかとをゆっくり持ち上げる。上で1秒キープ。下ろすときも制御しながら。片足で行うと強度が上がる。',
+    benefit: 'ふくらはぎ（腓腹筋・ヒラメ筋）を強化。着地時の衝撃吸収能力を高める。',
+    color: 'purple',
+  },
+  {
+    name: 'フットサークル（足首回し）',
+    emoji: '🔄',
+    sets: '各方向10回',
+    duration: 'ゆっくり大きく回す',
+    how: '椅子に座り、片足を持ち上げて足首をゆっくり大きく回す。時計回り・反時計回り各10回。両足実施。',
+    benefit: '足首の柔軟性と可動域を向上。捻挫予防・ランニング時の推進力改善。',
+    color: 'orange',
+  },
+];
+
+const checklistItems = [
+  { id: 'c1', text: 'ミッドフット（足の中央部）で着地している', category: '着地' },
+  { id: 'c2', text: '重心の真下または直前に足が着地している', category: '着地' },
+  { id: 'c3', text: 'かかとから着地していない（ヒールストライク禁止）', category: '着地' },
+  { id: 'c4', text: '膝が軽く曲がった状態で着地している', category: '膝' },
+  { id: 'c5', text: '膝が足先よりも内側に入っていない（ニーイン注意）', category: '膝' },
+  { id: 'c6', text: 'ケイデンス（歩数）が180歩/分前後になっている', category: 'ペース' },
+  { id: 'c7', text: '歩幅を短めに保っている（オーバーストライド禁止）', category: 'ペース' },
+  { id: 'c8', text: '上体が前傾気味（約5〜10度）になっている', category: '姿勢' },
+  { id: 'c9', text: '肩の力が抜けてリラックスしている', category: '姿勢' },
+  { id: 'c10', text: '腕は90度に曲げ、前後にスムーズに振れている', category: '腕' },
+  { id: 'c11', text: '視線は前方10〜15m先を向いている', category: '視線' },
+  { id: 'c12', text: '足の裏全体で地面の感触を感じられている', category: '感覚' },
+];
+
+const shoesData = [
+  { item: 'ヒールドロップ', conventional: '8〜12mm', zeroDrop: '0mm', barefoot: '0〜4mm' },
+  { item: 'クッション', conventional: '厚め（15〜25mm）', zeroDrop: '中程度', barefoot: '極薄（3〜8mm）' },
+  { item: '重量', conventional: '重め（280〜350g）', zeroDrop: '中程度（220〜270g）', barefoot: '軽量（150〜200g）' },
+  { item: '足底感覚', conventional: '鈍い', zeroDrop: '中程度', barefoot: '高い（地面を感じやすい）' },
+  { item: '安定性サポート', conventional: '高い', zeroDrop: '中〜低', barefoot: '低い（自力で安定）' },
+  { item: '着地スタイル', conventional: 'ヒールストライク向き', zeroDrop: 'どちらでも', barefoot: 'ミッドフット・前足部向き' },
+  { item: '足・脚への負荷', conventional: '低め', zeroDrop: '中程度', barefoot: '高め（筋力必要）' },
+  { item: '移行難易度', conventional: '—（基準）', zeroDrop: '中（4〜8週間）', barefoot: '高（3〜6ヶ月）' },
+  { item: '主な用途', conventional: '長距離・初心者', zeroDrop: '移行期・トレイル', barefoot: '短距離・トレーニング' },
+  { item: '代表ブランド', conventional: 'Nike, ASICS', zeroDrop: 'Altra, Topo', barefoot: 'Vibram, Xero Shoes' },
+];
+
+// Render weeks
+const weeksContainer = document.getElementById('weeks-container');
+weeks.forEach(w => {
+  const colors = ['bg-green-100 border-green-300', 'bg-emerald-100 border-emerald-300', 'bg-teal-100 border-teal-300', 'bg-cyan-100 border-cyan-300'];
+  const colorIndex = Math.floor((w.week - 1) / 3) % colors.length;
+  weeksContainer.innerHTML += `
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-bold text-green-700 text-lg">第${w.week}週</span>
+        <span class="bg-green-100 text-green-800 text-sm font-semibold px-3 py-1 rounded-full">${w.target}</span>
+      </div>
+      <p class="text-gray-600 text-sm mb-3">${w.desc}</p>
+      <div class="bg-gray-100 rounded-full h-2">
+        <div class="bg-green-500 h-2 rounded-full week-bar" style="width: ${w.intensity}%"></div>
+      </div>
+      <p class="text-right text-xs text-gray-400 mt-1">移行進捗 ${w.intensity}%</p>
+    </div>
+  `;
+});
+
+// Render exercises
+const colorMap = { green: 'green', blue: 'blue', purple: 'purple', orange: 'orange' };
+const exercisesContainer = document.getElementById('exercises-container');
+exercises.forEach(ex => {
+  const c = ex.color;
+  exercisesContainer.innerHTML += `
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="bg-${c}-600 text-white px-5 py-3 flex items-center gap-3">
+        <span class="text-2xl">${ex.emoji}</span>
+        <div>
+          <h3 class="font-bold">${ex.name}</h3>
+          <p class="text-${c}-200 text-xs">${ex.sets} ／ ${ex.duration}</p>
+        </div>
+      </div>
+      <div class="p-4 space-y-2">
+        <div>
+          <span class="text-xs font-bold text-gray-500 uppercase tracking-wide">やり方</span>
+          <p class="text-sm text-gray-700 mt-1">${ex.how}</p>
+        </div>
+        <div class="bg-${c}-50 rounded-lg p-3">
+          <span class="text-xs font-bold text-${c}-700">効果: </span>
+          <span class="text-xs text-${c}-700">${ex.benefit}</span>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+// Render checklist
+const categories = [...new Set(checklistItems.map(i => i.category))];
+const checklistContainer = document.getElementById('checklist-container');
+categories.forEach(cat => {
+  const items = checklistItems.filter(i => i.category === cat);
+  checklistContainer.innerHTML += `
+    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+      <div class="bg-gray-700 text-white px-4 py-2 text-sm font-bold">${cat}</div>
+      <ul class="p-3 space-y-2">
+        ${items.map(item => `
+          <li class="check-item flex items-start gap-3">
+            <input type="checkbox" id="${item.id}" class="mt-1 w-4 h-4 accent-green-600 cursor-pointer flex-shrink-0">
+            <label for="${item.id}" class="text-sm text-gray-700 cursor-pointer leading-relaxed">${item.text}</label>
+          </li>
+        `).join('')}
+      </ul>
+    </div>
+  `;
+});
+
+// Render shoes table
+const shoesTableBody = document.getElementById('shoes-table-body');
+shoesData.forEach((row, i) => {
+  const bg = i % 2 === 0 ? 'bg-white' : 'bg-gray-50';
+  shoesTableBody.innerHTML += `
+    <tr class="${bg}">
+      <td class="px-4 py-3 font-medium text-gray-700">${row.item}</td>
+      <td class="px-4 py-3 text-center text-gray-600">${row.conventional}</td>
+      <td class="px-4 py-3 text-center text-blue-700 font-medium">${row.zeroDrop}</td>
+      <td class="px-4 py-3 text-center text-green-700 font-medium">${row.barefoot}</td>
+    </tr>
+  `;
+});
+
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.classList.remove('tab-active');
+    btn.setAttribute('aria-selected', 'false');
+  });
+  const buttons = document.querySelectorAll('.tab-btn');
+  const idx = ['transition','exercise','form','shoes'].indexOf(id);
+  buttons[idx].classList.add('tab-active');
+  buttons[idx].setAttribute('aria-selected', 'true');
+}
+
+function resetChecklist() {
+  document.querySelectorAll('.check-item input').forEach(cb => cb.checked = false);
+}
+</script>
+</body>
+</html>
